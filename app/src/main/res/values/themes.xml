@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ObsidianWidget" parent="Theme.Material3.Dark.NoActionBar" />
+    <style name="Theme.ObsidianWidget.Dialog" parent="Theme.Material3.Dark.Dialog.Alert" />
+</resources>
