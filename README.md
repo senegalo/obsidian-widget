@@ -187,3 +187,45 @@ adb install -r app/build/outputs/apk/release/app-release-signed.apk
 - This project is intended for personal/self-hosted use.
 - Obsidian remote sync cannot be force-triggered by this widget app.
 - Widget refresh reads current local file content only.
+
+## Automated signed APK release (GitHub Actions)
+
+This repo includes a workflow at `.github/workflows/release-signed-apk.yml`.
+
+What it does on every push to `master` or `main`:
+
+1. Builds `assembleRelease`.
+2. Aligns and signs the APK using your keystore secrets.
+3. Creates a GitHub Release.
+4. Uploads the signed APK as a downloadable release asset.
+
+### Required repository secrets
+
+Set these in GitHub repository settings (`Settings -> Secrets and variables -> Actions`):
+
+- `SIGNING_KEYSTORE_BASE64`: Base64-encoded keystore file contents.
+- `SIGNING_KEY_ALIAS`: Key alias in the keystore.
+- `SIGNING_KEYSTORE_PASSWORD`: Keystore password.
+- `SIGNING_KEY_PASSWORD`: Key password.
+
+### How to create `SIGNING_KEYSTORE_BASE64`
+
+From your local machine:
+
+```bash
+base64 -w 0 obsidian-widget.keystore
+```
+
+Copy the output and paste it as the `SIGNING_KEYSTORE_BASE64` secret.
+
+If your system does not support `-w 0` (for example macOS), use:
+
+```bash
+base64 obsidian-widget.keystore | tr -d '\n'
+```
+
+### After secrets are configured
+
+- Push a commit to `master` or `main`.
+- Wait for workflow completion in GitHub Actions.
+- Open the newly created Release and download the signed APK.

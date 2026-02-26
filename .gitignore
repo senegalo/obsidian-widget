@@ -5,3 +5,5 @@ app/build/
 *.iml
 .idea/
 captures/
+*.keystore
+*.jks
