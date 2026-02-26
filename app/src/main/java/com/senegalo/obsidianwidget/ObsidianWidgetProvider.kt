@@ -171,34 +171,40 @@ class ObsidianWidgetProvider : AppWidgetProvider() {
 
             val addIntent = Intent(context, AddTaskActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                action = "com.senegalo.obsidianwidget.OPEN_ADD_TASK"
                 putExtra(EXTRA_WIDGET_ID, appWidgetId)
+                data = Uri.parse("obsidianwidget://add/$appWidgetId")
             }
             val addPendingIntent = PendingIntent.getActivity(
                 context,
                 appWidgetId + 5000,
                 addIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.addTaskButton, addPendingIntent)
 
             val refreshIntent = Intent(context, ObsidianWidgetProvider::class.java).apply {
                 action = ACTION_REFRESH_WIDGET
                 putExtra(EXTRA_WIDGET_ID, appWidgetId)
+                data = Uri.parse("obsidianwidget://refresh/$appWidgetId")
             }
             val refreshPendingIntent = PendingIntent.getBroadcast(
                 context,
                 appWidgetId + 5500,
                 refreshIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.refreshButton, refreshPendingIntent)
 
-            val configureIntent = Intent(context, MainActivity::class.java)
+            val configureIntent = Intent(context, MainActivity::class.java).apply {
+                action = "com.senegalo.obsidianwidget.OPEN_CONFIG"
+                data = Uri.parse("obsidianwidget://config/$appWidgetId")
+            }
             val configurePendingIntent = PendingIntent.getActivity(
                 context,
                 appWidgetId + 6000,
                 configureIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.configureButton, configurePendingIntent)
 
@@ -208,7 +214,7 @@ class ObsidianWidgetProvider : AppWidgetProvider() {
                 context,
                 appWidgetId + 7000,
                 openIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.openNoteButton, openPendingIntent)
 
